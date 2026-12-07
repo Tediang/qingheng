@@ -1,0 +1,42 @@
+# IDE, Gradle and Android SDK state
+.gradle/
+.gradle-home/
+.idea/
+.kotlin/
+*.iml
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local research, emulator and agent files
+/.local/
+/analysis/
+/tools/
+/.qa-avd/
+/.qa-emulator/
+/.agents/
+/.grok/
+/skills-lock.json
+__pycache__/
+*.class
+*.log
+
+# Distribution outputs, signing and local exports
+/dist/
+/signing/
+/exports/
+/backups/
+轻衡-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].json
+轻衡-[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9].csv
+*.apk
+*.aab
+*.dex
+*.jks
+*.keystore
+keystore.properties
+.env
+.env.*
+.DS_Store
+Thumbs.db

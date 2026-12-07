@@ -1,0 +1,12 @@
+<resources>
+    <style name="QingTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:colorBackground">#19191C</item>
+        <item name="android:colorBackgroundFloating">#19191C</item>
+        <item name="android:colorPrimary">#4A4741</item>
+        <item name="android:colorAccent">#CED4B8</item>
+        <item name="android:colorControlActivated">#CED4B8</item>
+        <item name="android:textColorPrimary">#FFFFFF</item>
+        <item name="android:textColorSecondary">#A8A5A0</item>
+    </style>
+</resources>
