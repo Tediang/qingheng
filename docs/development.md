@@ -39,6 +39,17 @@
 
 `analysis/` 和 `tools/` 用于存放旧分析材料和本机工具缓存。临时脚本可放在 `.local/`。清理空间时，可重新生成的 `app/build/`、Gradle 构建缓存和调试截图可以按需清理。历史交付 APK 和原始研究材料按需归档。
 
-## 首次在 GitHub 发布
+## 签名与发布
 
-当前工作流会在推送 `main`、提交 Pull Request 或手动运行时执行检查并上传调试 APK。正式版发布前请配置固定的 Android 签名，备份签名密钥，并使后续版本递增 `versionCode`。准备好签名 APK 后，可附到与 `versionName` 对应的 GitHub Release。
+推送 `main` 或提交 Pull Request 会执行检查并上传调试 APK。要预先验证签名构建，在 Actions 中选择 **Android build**，从 `main` 手动运行并勾选 `build_release`。签名 APK 和 SHA-256 校验文件会出现在 `qingheng-release-apk`。
+
+签名构建使用以下 GitHub Actions 仓库 Secrets：
+
+- `ANDROID_KEYSTORE_BASE64` 为 JKS 文件的 Base64 内容。
+- `ANDROID_KEYSTORE_PASSWORD` 为 JKS 密码。
+- `ANDROID_KEY_ALIAS` 为签名密钥的别名。
+- `ANDROID_KEY_PASSWORD` 为签名密钥的密码。
+
+发布时递增 `app/build.gradle.kts` 中的 `versionCode`，更新 `versionName` 并将版本提交推送到 `main`。为该提交推送 `v<versionName>` 标签后，工作流会创建 GitHub Release，附上签名 APK 和 SHA-256 校验文件。
+
+本地签名可复制 [keystore.properties.example](../keystore.properties.example) 为 `keystore.properties`，填写本地 JKS 路径和签名配置，然后运行 `./gradlew :app:assembleRelease`。Windows 请用 `.\gradlew.bat`。签名 APK 位于 `app/build/outputs/apk/release/app-release.apk`。请备份 JKS 和密码，后续发布沿用这把密钥。

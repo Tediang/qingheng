@@ -14,7 +14,7 @@
 
 要求 **Android 8.0（API 26）或以上**。蓝牙同步已用 **Galaxy S25 和沃莱 FG2508WB** 验证。其他秤和固件的兼容性需分别验证。
 
-可按下方命令构建调试 APK。GitHub Actions 成功运行后，也可以在对应运行的 **Artifacts** 中下载 `qingheng-debug-apk`，解压后安装 `app-debug.apk`。已有安装只有在应用 ID、签名和版本兼容时才能覆盖更新。遇到签名冲突，请先在「家人」页导出 JSON 备份，卸载会清除应用数据。
+正式版本发布后，可在 [GitHub Releases](https://github.com/Tediang/qingheng/releases) 下载签名 APK。也可按下方命令构建调试 APK，或从 GitHub Actions 运行的 **Artifacts** 下载 `qingheng-debug-apk`。已安装调试版时，请先在「家人」页导出 JSON 备份，再卸载调试版、安装正式版并导入。正式版本用同一把密钥签名，可以在版本兼容时覆盖更新。
 
 1. 打开手机蓝牙。若其他应用正在连接秤，先关闭该应用，再轻踩唤醒秤。
 2. 在轻衡的「设备」页授权、搜索并连接。Android 12 及以上需要「附近设备」权限，较旧系统扫描时需要定位权限。
@@ -57,7 +57,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | `app/src/test/` | 协议解析和趋势时间轴的 JVM 单元测试 |
 | `app/src/androidTest/` | Android 数据库测试和手动启用的预览数据生成器 |
 | `gradle/wrapper/` | Gradle Wrapper 和版本配置 |
-| `.github/workflows/` | Android 单元测试、Lint 和调试 APK 构建 |
+| `.github/workflows/` | Android 检查、调试 APK 构建和签名发布 |
 | `docs/` | 开发与测试文档 |
 
 ## 项目文档
